@@ -26,48 +26,73 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
 }
 
 .cabinet {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  max-width: 100%;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
 }
 
 .screen-bezel {
-  background: var(--bezel);
-  border: 4px solid var(--bezel-border);
-  border-radius: 10px;
-  padding: 10px;
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.75),
-    inset 0 0 0 2px #0b0c14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #000;
 }
 
 #game-canvas {
   display: block;
-  width: min(92vw, 960px);
-  height: auto;
+  width: min(100vw, calc(100vh * 384 / 240));
+  height: min(100vh, calc(100vw * 240 / 384));
   aspect-ratio: 384 / 240;
   background: #000;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  border-radius: 4px;
 }
 
 .controls-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 18px;
-  font-size: 12px;
-  color: var(--muted);
+  align-items: center;
+  gap: 6px 16px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: rgba(230, 236, 255, 0.78);
+  background: linear-gradient(to top, rgba(8, 9, 18, 0.85), rgba(8, 9, 18, 0));
   letter-spacing: 0.03em;
+  pointer-events: auto;
 }
 
 .controls-bar strong {
   color: var(--accent);
+}
+
+.fs-btn {
+  background: rgba(24, 26, 40, 0.85);
+  color: var(--text);
+  border: 1px solid var(--bezel-border);
+  border-radius: 3px;
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.fs-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
 }

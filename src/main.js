@@ -21,6 +21,21 @@ const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+
+document.getElementById('fullscreen-btn')?.addEventListener('click', toggleFullscreen);
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyF') {
+    toggleFullscreen();
+  }
+});
+
 const input = new InputManager();
 const sprites = new SpriteBank();
 const audio = new ChiptuneAudio();
