@@ -342,12 +342,14 @@ function loop(now) {
     } else if (state.gameState === GAME_STATES.PLAYING) {
       if (input.pausePressed()) {
         state.gameState = GAME_STATES.PAUSED;
+        audio.stopBGM();
       } else {
         updatePlaying();
       }
     } else if (state.gameState === GAME_STATES.PAUSED) {
       if (input.pausePressed()) {
         state.gameState = GAME_STATES.PLAYING;
+        audio.startBGM(state.boss.active);
       }
     } else if (state.gameState === GAME_STATES.BOSS_INTRO) {
       state.bossIntroTimer--;
