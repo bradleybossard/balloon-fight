@@ -14,14 +14,14 @@ export const BASE_WATER_Y = 224;
 // Physics constants (tuned for 60Hz deterministic feel)
 export const PHYSICS = {
   GRAVITY_2_BALLOON: 0.145,
-  GRAVITY_1_BALLOON: 0.185,
+  GRAVITY_1_BALLOON: 0.145,
   GRAVITY_FALLING: 0.28,
   FLAP_IMPULSE_2: -2.45,
-  FLAP_IMPULSE_1: -1.95,
+  FLAP_IMPULSE_1: -2.45,
   AUTO_FLAP_INTERVAL: 9, // frames between auto-flaps
   MAX_RISE_SPEED: -2.8,
   MAX_FALL_SPEED_2: 2.3,
-  MAX_FALL_SPEED_1: 2.8,
+  MAX_FALL_SPEED_1: 2.3,
   MAX_FALL_SPEED_0: 4.5,
   AIR_ACCEL: 0.16,
   GROUND_ACCEL: 0.26,
